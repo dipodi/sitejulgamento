@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribunal Supremo do Império Ripo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #6a4c93, #1a1a2e, #000000);
+            min-height: 100vh;
+            color: #f5f5f5;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #F5E09A;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #E7C96D;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 2px solid #7f1d1d;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #F5E09A;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .card p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            text-align: center;
+            color: #e0e0e0;
+        }
+
+        .judgment-section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .crimes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .crime-category {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 2px solid #E7C96D;
+        }
+
+        .crime-category h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #F5E09A;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .crime-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .crime-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(127, 29, 29, 0.3);
+        }
+
+        .crime-item.selected {
+            background: rgba(127, 29, 29, 0.3);
+            border-color: #7f1d1d;
+            box-shadow: 0 0 15px rgba(127, 29, 29, 0.5);
+        }
+
+        .crime-name {
+            font-size: 1.1rem;
+            color: #f0f0f0;
+        }
+
+        .crime-time {
+            font-weight: bold;
+            color: #E7C96D;
+            font-size: 1rem;
+        }
+
+        .sentence-button {
+            display: block;
+            margin: 3rem auto;
+            padding: 1.5rem 3rem;
+            background: linear-gradient(45deg, #7f1d1d, #a52a2a);
+            border: none;
+            border-radius: 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #F5E09A;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 20px rgba(127, 29, 29, 0.4);
+        }
+
+        .sentence-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(127, 29, 29, 0.6);
+            background: linear-gradient(45deg, #a52a2a, #7f1d1d);
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, rgba(127, 29, 29, 0.3), rgba(165, 42, 42, 0.2));
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 500px;
+            text-align: center;
+            border: 3px solid #7f1d1d;
+            box-shadow: 0 10px 40px rgba(127, 29, 29, 0.5);
+            display: none;
+        }
+
+        .result-card.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #F5E09A;
+            margin-bottom: 1rem;
+        }
+
+        .result-time {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: 1rem 0;
+        }
+
+        .footer {
+            background: #000000;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .footer h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #ff4444;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero h2 {
+                font-size: 1.3rem;
+            }
+            .crimes-container {
+                grid-template-columns: 1fr;
+            }
+            .crime-item {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>TRIBUNAL SUPREMO DO IMPÉRIO RIPO</h1>
+        <h2>A sentença é lei. O Imperador observa.</h2>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section class="section">
+        <div class="card">
+            <h2>Sobre Nós</h2>
+            <p>O Império Ripo é uma instituição fundada sobre os pilares da ordem, da justiça e da autoridade suprema. Seu tribunal é a voz que garante a estabilidade entre os súditos e protege a harmonia do império.</p>
+        </div>
+    </section>
+
+    <!-- Nossa Missão -->
+    <section class="section">
+        <div class="card">
+            <h2>Nossa Missão</h2>
+            <p>A missão do Império Ripo é levar paz, disciplina e integridade a todos os servidores do Discord. O tribunal existe para zelar pela justiça e assegurar que a vontade imperial seja cumprida.</p>
+        </div>
+    </section>
+
+    <!-- Seção de Julgamento -->
+    <section class="judgment-section">
+        <div class="card">
+            <h2>Tribunal de Julgamento</h2>
+            <p style="margin-bottom: 2rem;">Selecione os crimes cometidos pelo réu para determinar a sentença apropriada:</p>
+            
+            <div class="crimes-container">
+                <!-- Ofensas Leves -->
+                <div class="crime-category">
+                    <h3>Ofensas Leves</h3>
+                    <div class="crime-item" data-time="12">
+                        <span class="crime-name">Usar caps lock sem necessidade</span>
+                        <span class="crime-time">12 min</span>
+                    </div>
+                    <div class="crime-item" data-time="20">
+                        <span class="crime-name">Dar spoiler sem aviso</span>
+                        <span class="crime-time">20 min</span>
+                    </div>
+                    <div class="crime-item" data-time="30">
+                        <span class="crime-name">Desrespeitar o imperador (leve)</span>
+                        <span class="crime-time">30 min</span>
+                    </div>
+                    <div class="crime-item" data-time="10">
+                        <span class="crime-name">Rir do brasão real</span>
+                        <span class="crime-time">10 min</span>
+                    </div>
+                </div>
+
+                <!-- Ofensas Moderadas -->
+                <div class="crime-category">
+                    <h3>Ofensas Moderadas</h3>
+                    <div class="crime-item" data-time="20">
+                        <span class="crime-name">Faltar a cerimônia do chá imperial</span>
+                        <span class="crime-time">20 min</span>
+                    </div>
+                    <div class="crime-item" data-time="30">
+                        <span class="crime-name">Desobedecer decreto real</span>
+                        <span class="crime-time">30 min</span>
+                    </div>
+                    <div class="crime-item" data-time="5">
+                        <span class="crime-name">Ignorar mensagem do Conselho Sagrado</span>
+                        <span class="crime-time">5 min</span>
+                    </div>
+                    <div class="crime-item" data-time="15">
+                        <span class="crime-name">Desrespeitar o imperador (média)</span>
+                        <span class="crime-time">15 min</span>
+                    </div>
+                </div>
+
+                <!-- Crimes Graves -->
+                <div class="crime-category">
+                    <h3>Crimes Graves</h3>
+                    <div class="crime-item" data-time="60">
+                        <span class="crime-name">Traição ao Império</span>
+                        <span class="crime-time">60 min</span>
+                    </div>
+                    <div class="crime-item" data-time="60">
+                        <span class="crime-name">Espionagem para o Reino Vizinho</span>
+                        <span class="crime-time">60 min</span>
+                    </div>
+                    <div class="crime-item" data-time="30">
+                        <span class="crime-name">Roubo dos tesouros do cofre real</span>
+                        <span class="crime-time">30 min</span>
+                    </div>
+                    <div class="crime-item" data-time="20">
+                        <span class="crime-name">Blasfêmia contra o nome do Imperador</span>
+                        <span class="crime-time">20 min</span>
+                    </div>
+                    <div class="crime-item" data-time="12">
+                        <span class="crime-name">Praticar feitiçaria sem licença</span>
+                        <span class="crime-time">12 min</span>
+                    </div>
+                    <div class="crime-item" data-time="60">
+                        <span class="crime-name">Desrespeitar o imperador (grave)</span>
+                        <span class="crime-time">60 min</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="sentence-button" onclick="emitirSentenca()">Emitir Sentença</button>
+
+            <div class="result-card" id="resultCard">
+                <h3>Sentença Imperial</h3>
+                <div class="result-time" id="resultTime">0 min</div>
+                <p>A justiça do Império foi aplicada. Que sirva de exemplo para todos os súditos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <h2>VIVA AO IMPÉRIO</h2>
+    </footer>
+
+    <script>
+        let selectedCrimes = new Set();
+
+        // Adicionar event listeners para os itens de crime
+        document.addEventListener('DOMContentLoaded', function() {
+            const crimeItems = document.querySelectorAll('.crime-item');
+            
+            crimeItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const time = parseInt(this.dataset.time);
+                    
+                    if (this.classList.contains('selected')) {
+                        // Remover seleção
+                        this.classList.remove('selected');
+                        selectedCrimes.delete(time);
+                    } else {
+                        // Adicionar seleção
+                        this.classList.add('selected');
+                        selectedCrimes.add(time);
+                    }
+                });
+            });
+        });
+
+        function emitirSentenca() {
+            // Calcular tempo total
+            let totalTime = 0;
+            selectedCrimes.forEach(time => {
+                totalTime += time;
+            });
+
+            // Mostrar resultado
+            const resultCard = document.getElementById('resultCard');
+            const resultTime = document.getElementById('resultTime');
+            
+            resultTime.textContent = `${totalTime} min`;
+            resultCard.classList.add('show');
+
+            // Scroll suave para o resultado
+            resultCard.scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center' 
+            });
+
+            // Limpar seleções após 3 segundos
+            setTimeout(() => {
+                const selectedItems = document.querySelectorAll('.crime-item.selected');
+                selectedItems.forEach(item => {
+                    item.classList.remove('selected');
+                });
+                selectedCrimes.clear();
+            }, 5000);
+        }
+
+        // Adicionar efeito de parallax suave no scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero');
+            const speed = scrolled * 0.5;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+    </script>
+</body>
+</html>
